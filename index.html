@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medicinal Herbs identification Chatbot 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page">
+    <aside class="brand-card">
+      <div class="logo">🌿</div>
+      <h1>MHID</h1>
+      <p class="sub">Medicinal Herb Identification & ChatBot</p>
+      <ul class="tips">
+        <li>Upload a clear leaf/flower photo</li>
+        <li>Ask about uses, benefits, or care</li>
+        <li>Get top-3 predictions with confidence</li>
+      </ul>
+      <div class="footer-note">Built with Flask • DL</div>
+    </aside>
+
+    <main class="chat-shell">
+      <header class="chat-header">
+        <div class="title">Chat with Herbalist AI</div>
+        <div class="status"><span class="dot"></span> Online</div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="msg bot">
+          <div class="avatar">🤖</div>
+          <div class="bubble">
+            Hi! I can help identify medicinal herbs and answer questions.
+            Upload a photo or type “Tell me about Tulsi”.
+          </div>
+        </div>
+      </section>
+
+      <form id="chat-form" class="composer" autocomplete="off">
+        <label class="file-pill">
+          <input id="image-input" type="file" accept="image/*" hidden />
+          <span class="pill">＋ Image</span>
+        </label>
+
+        <div id="preview" class="preview" hidden>
+          <img id="preview-img" alt="Selected image preview" />
+          <button type="button" id="clear-img" class="clear-btn" title="Remove image">×</button>
+        </div>
+
+        <input id="message" class="input" type="text" placeholder="Type your question..." />
+        <button class="send" type="submit" aria-label="Send message">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
